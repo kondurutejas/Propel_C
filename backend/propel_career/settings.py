@@ -15,10 +15,18 @@ if not SECRET_KEY:
     if not DEBUG:
         raise ImproperlyConfigured('Set DJANGO_SECRET_KEY before starting the server.')
     SECRET_KEY = get_random_secret_key()
-if not DEBUG and (len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 5):
+# 43 characters is the shortest base64 form of a 256-bit random key (what Render's generateValue produces).
+if not DEBUG and (len(SECRET_KEY) < 43 or len(set(SECRET_KEY)) < 5):
     raise ImproperlyConfigured('Provide a strong, randomly generated DJANGO_SECRET_KEY.')
-ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
-SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT = not DEBUG
+ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h]
+CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if o]
+# On Render, the service's own onrender.com address is added automatically.
+if os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
+    ALLOWED_HOSTS.append(os.environ['RENDER_EXTERNAL_HOSTNAME'])
+    CSRF_TRUSTED_ORIGINS.append('https://' + os.environ['RENDER_EXTERNAL_HOSTNAME'])
+SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG
+# Set DJANGO_SSL_REDIRECT=0 only when the host already redirects HTTP to HTTPS (Render does).
+SECURE_SSL_REDIRECT = not DEBUG and os.environ.get('DJANGO_SSL_REDIRECT', '1') != '0'
 SECURE_HSTS_SECONDS = 0 if DEBUG else 31536000
 # Turn these on only when every subdomain of your domain is HTTPS-only.
 SECURE_HSTS_INCLUDE_SUBDOMAINS = os.environ.get('DJANGO_HSTS_INCLUDE_SUBDOMAINS') == '1'
@@ -29,7 +37,6 @@ SECURE_REFERRER_POLICY = 'same-origin'
 NUM_PROXIES = int(os.environ.get('DJANGO_NUM_PROXIES', '0'))
 if os.environ.get('DJANGO_BEHIND_PROXY') == '1':
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if o]
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = CSRF_COOKIE_SAMESITE = 'Lax'
 # Job listings come from the Adzuna API (https://developer.adzuna.com/). Keep the keys in your host's secret
@@ -56,6 +63,8 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    # Serves the built site pages (frontend/dist) and admin static files, with the security headers below.
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'api.security.admin_login_limit',
@@ -117,6 +126,30 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'},
+}
+
+# The built website (npm run build) is served from the site root, so pages and /api share one address.
+FRONTEND_DIST = BASE_DIR.parent / 'frontend' / 'dist'
+if FRONTEND_DIST.is_dir():
+    WHITENOISE_ROOT = FRONTEND_DIST
+    WHITENOISE_INDEX_FILE = True
+
+
+def WHITENOISE_IMMUTABLE_FILE_TEST(path, url):
+    # Vite names built assets like main-AbC123xy.js; those never change, so browsers may cache them for a year.
+    import re
+    return url.startswith('/assets/') and re.search(r'-[A-Za-z0-9_-]{8,}\.\w+$', url) is not None
+
+
+def WHITENOISE_ADD_HEADERS_FUNCTION(headers, path, url):
+    # Pages must not be embedded by other sites (protects Settings and Delete account from click tricks).
+    headers['X-Frame-Options'] = 'DENY'
+    headers['Content-Security-Policy'] = "frame-ancestors 'none'"
+    if url.endswith('.html') or url.endswith('/'):
+        headers['Cache-Control'] = 'no-cache'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
