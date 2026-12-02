@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option B · Moonwalk Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  @property --pct { syntax: '<number>'; inherits: true; initial-value: 0; }
+  :root {
+    --bg: #07070a; --card: #111116; --card-2: #17171e; --line: #23232c; --text: #f2f2f5; --muted: #8c8c99;
+    --orange: #FF6B3D; --blue: #4D82FF; --green: #22C983; --yellow: #F5B400;
+  }
+  body { font-family: 'Manrope', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  .wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  h1, h2, h3 { letter-spacing: -.02em; line-height: 1.08; }
+  h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; text-wrap: balance; }
+  .lead { color: var(--muted); font-size: 17px; max-width: 56ch; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 700; font-size: 15px; transition: transform .15s, background .2s, border-color .2s; }
+  .btn:active { transform: scale(.98); }
+  .btn-light { background: #fff; color: #0f0f12; } .btn-light:hover { background: #e9e9ee; }
+  .btn-line { border: 1.5px solid var(--line); } .btn-line:hover { border-color: #3a3a46; background: var(--card); }
+
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .nav.scrolled { background: rgba(7,7,10,.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; height: 68px; gap: 32px; }
+  .logo { font-weight: 800; letter-spacing: .14em; font-size: 15px; }
+  .links { display: flex; gap: 26px; font-size: 14px; font-weight: 600; color: var(--muted); margin-inline: auto; }
+  .links a:hover { color: var(--text); }
+  .nav .btn { height: 40px; padding: 0 16px; font-size: 14px; border-radius: 10px; }
+
+  /* hero: the sign-in scene, full width */
+  .hero { position: relative; min-height: max(100svh, 820px); overflow: hidden; display: grid; place-items: start center; text-align: center; padding-top: 130px; isolation: isolate; }
+  .stars { position: absolute; inset: 0; z-index: -1; opacity: .6; background-image: radial-gradient(1.2px 1.2px at 30px 40px, #fff, transparent), radial-gradient(1px 1px at 140px 90px, #fff, transparent), radial-gradient(1.5px 1.5px at 200px 20px, #fff, transparent), radial-gradient(1px 1px at 80px 170px, #ddd, transparent); background-size: 240px 220px; animation: tw 5s ease-in-out infinite; }
+  @keyframes tw { 50% { opacity: .3; } }
+  .earth { position: absolute; top: 18%; right: 10%; width: clamp(50px, 7vw, 96px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8fd3ff, #2b7fd1 55%, #0c2a55); box-shadow: 0 0 60px rgba(80,160,255,.4); z-index: -1; }
+  .glow { position: absolute; left: 50%; bottom: -10%; width: 120%; height: 60%; translate: -50% 0; background: radial-gradient(ellipse at 50% 100%, rgba(233,231,225,.18), transparent 60%); z-index: -1; }
+  .hero .badge { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,.04); font-size: 13px; color: var(--muted); }
+  .hero .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  .hero h1 { font-size: clamp(42px, 7vw, 92px); font-weight: 800; margin: 22px auto 18px; max-width: 13ch; }
+  .hero h1 span { background: linear-gradient(180deg, #fff 30%, #8c8c99); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lead { margin: 0 auto; }
+  .hero .cta { display: flex; gap: 10px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+  .horizon { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(240px, 34vh, 340px); }
+  .horizon .moon { position: absolute; left: -25%; right: -25%; top: 40%; height: 200%; border-radius: 50%; background: radial-gradient(circle at 30% 8%, rgba(0,0,0,.12) 0 2%, transparent 2.2%), radial-gradient(circle at 62% 5%, rgba(0,0,0,.1) 0 1.4%, transparent 1.6%), radial-gradient(circle at 74% 12%, rgba(0,0,0,.1) 0 2.4%, transparent 2.6%), linear-gradient(#e9e7e1, #9f9b91 40%); box-shadow: 0 -20px 120px rgba(233,231,225,.25); }
+  .horizon .crew { position: absolute; left: 0; right: 0; bottom: 52%; }
+  .scroll-hint { position: absolute; bottom: 18px; left: 50%; translate: -50% 0; color: #3b3a35; font-size: 12px; font-weight: 700; letter-spacing: .1em; z-index: 2; }
+
+  section.block { padding: 110px 0; }
+  .head { text-align: center; margin-bottom: 56px; } .head .lead { margin: 14px auto 0; } .head .mono { display: block; margin-bottom: 14px; }
+
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .feat { background: var(--card); padding: 30px 26px; transition: background .25s; }
+  .feat:hover { background: var(--card-2); }
+  .feat .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 46px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+  .feat h3 { font-size: 18px; margin-bottom: 8px; } .feat p { font-size: 14px; color: var(--muted); }
+
+  /* readiness */
+  .dash { display: grid; grid-template-columns: 300px 1fr; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--card); }
+  .dash-side { padding: 30px; border-right: 1px solid var(--line); display: grid; gap: 24px; align-content: start; }
+  .ring-wrap { position: relative; width: 170px; margin: 8px auto 0; }
+  .ring { --c: #fff; width: 100%; aspect-ratio: 1; border-radius: 50%; transition: --pct 1.4s cubic-bezier(.16,1,.3,1); background: conic-gradient(var(--c) calc(var(--pct) * 1%), #26262f 0); -webkit-mask: radial-gradient(circle, transparent 64%, #000 65%); mask: radial-gradient(circle, transparent 64%, #000 65%); }
+  .ring-wrap div:last-child { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .ring-wrap b { font-size: 40px; font-weight: 800; line-height: 1; } .ring-wrap small { color: var(--muted); font-size: 12px; }
+  .side-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .side-kpis div { background: var(--card-2); border-radius: 14px; padding: 14px; } .side-kpis b { display: block; font-size: 22px; } .side-kpis span { font-size: 12px; color: var(--muted); }
+  .dash-main { padding: 30px; }
+  .dash-main header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 10px; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); } .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .skill { display: grid; grid-template-columns: 120px 1fr 52px 90px; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+  .bar { position: relative; height: 8px; border-radius: 99px; background: #23232c; }
+  .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; width: calc(var(--pct) * 1%); transition: --pct 1.2s cubic-bezier(.16,1,.3,1); background: var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 50%, transparent); }
+  .bar em { position: absolute; top: -5px; bottom: -5px; width: 2px; background: #fff; border-radius: 2px; opacity: .8; }
+  .num { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); text-align: right; }
+  .pill { justify-self: end; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .plan { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .plan div { border: 1px dashed #33333f; border-radius: 14px; padding: 14px 16px; font-size: 14px; } .plan span { display: block; color: var(--muted); font-size: 12px; }
+
+  /* jobs list */
+  .job-list { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .job { display: grid; grid-template-columns: 48px 1.4fr 1fr auto auto; gap: 20px; align-items: center; padding: 20px 24px; background: var(--card); border-top: 1px solid var(--line); transition: background .2s; }
+  .job:first-child { border-top: 0; } .job:hover { background: var(--card-2); }
+  .logo-sq { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; }
+  .job h3 { font-size: 16px; } .job p { font-size: 13px; color: var(--muted); }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; } .tags span { font-size: 12px; padding: 3px 9px; border-radius: 7px; background: var(--card-2); color: var(--muted); } .tags span.hit { color: var(--green); background: rgba(34,201,131,.1); }
+  .src { font-size: 12px; color: var(--muted); }
+  .arrow { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .2s, color .2s; }
+  .job:hover .arrow { background: #fff; color: #000; }
+
+  .final { text-align: center; padding: 120px 0 0; position: relative; overflow: hidden; }
+  .final .lead { margin: 14px auto 28px; }
+  .final .horizon { position: relative; height: 260px; margin-top: 30px; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; } footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .links { display: none; } .nav .wrap { justify-content: space-between; }
+    .features { grid-template-columns: 1fr 1fr; } .dash { grid-template-columns: 1fr; } .dash-side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .job { grid-template-columns: 48px 1fr auto; } .job .tags, .job .src { display: none; }
+    section.block { padding: 72px 0; }
+  }
+  @media (max-width: 560px) {
+    .features { grid-template-columns: 1fr; } .plan { grid-template-columns: 1fr; }
+    .skill { grid-template-columns: 70px 1fr 74px; gap: 10px; } .skill .num { display: none; }
+    .dash-main, .dash-side { padding: 20px; } .hero { padding-top: 110px; }
+  }
+</style>
+</head>
+<body>
+  <header class="nav" id="nav"><div class="wrap">
+    <a class="logo" href="#">PROPEL</a>
+    <nav class="links"><a href="#how">How it works</a><a href="#ready">Readiness</a><a href="#jobs">Jobs</a><a href="#contact">Contact</a></nav>
+    <a class="btn btn-light" href="#">Sign in</a>
+  </div></header>
+
+  <section class="hero">
+    <div class="stars"></div><div class="earth"></div><div class="glow"></div>
+    <div class="wrap reveal">
+      <span class="badge"><i></i>Evidence-led career readiness</span>
+      <h1><span>Launch your career into orbit.</span></h1>
+      <p class="lead">Know how ready you are, prove it with real evidence, and follow the shortest path to your target role.</p>
+      <div class="cta"><a class="btn btn-light" href="#">Get started →</a><a class="btn btn-line" href="#jobs">Explore jobs</a></div>
+    </div>
+    <div class="horizon" aria-hidden="true"><div class="moon"></div><div id="hero-crew"></div></div>
+    <span class="scroll-hint">SCROLL ↓</span>
+  </section>
+
+  <section class="block" id="how"><div class="wrap">
+    <div class="head reveal"><span class="mono">// How it works</span><h2>Mission control for your career.</h2><p class="lead">From "am I ready?" to a plan you can follow — in four steps.</p></div>
+    <div class="features reveal">
+      <article class="feat" style="--c:var(--orange)"><div class="ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Pick a destination</h3><p>Choose a role or paste a job description to get its target competencies.</p></article>
+      <article class="feat" style="--c:var(--blue)"><div class="ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><h3>Add evidence</h3><p>Projects, GitHub, Codeforces, certificates and quick knowledge checks.</p></article>
+      <article class="feat" style="--c:var(--green)"><div class="ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>See readiness</h3><p>Transparent scores with sources, freshness and weight for every skill.</p></article>
+      <article class="feat" style="--c:var(--yellow)"><div class="ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3>Shortest plan</h3><p>The fewest actions — or fewest hours — to close every gap.</p></article>
+    </div>
+  </div></section>
+
+  <section class="block" id="ready" style="padding-top:0"><div class="wrap">
+    <div class="head reveal"><span class="mono">// Readiness report</span><h2>No black boxes. Just evidence.</h2></div>
+    <div class="dash reveal" data-meters>
+      <aside class="dash-side">
+        <div><span class="mono">Target</span><h3 style="font-size:20px;margin-top:6px">Backend Intern</h3></div>
+        <div class="ring-wrap"><div class="ring" data-pct="50"></div><div><b>50%</b><small>ready</small></div></div>
+        <div class="side-kpis"><div><b>92%</b><span>Coverage</span></div><div><b>4.25h</b><span>Plan length</span></div></div>
+      </aside>
+      <div class="dash-main">
+        <header><h3 style="font-size:18px">Competencies</h3><div class="legend"><span><i style="background:#fff"></i>Target</span><span><i style="background:var(--green)"></i>Ready</span><span><i style="background:var(--yellow)"></i>Validate</span><span><i style="background:var(--orange)"></i>Learn</span></div></header>
+        <div class="skill">Python<div class="bar"><i data-pct="82" style="--c:var(--green)"></i><em style="left:65%"></em></div><span class="num">.82</span><span class="pill" style="--c:var(--green)">Ready</span></div>
+        <div class="skill">Docker<div class="bar"><i data-pct="95" style="--c:var(--green)"></i><em style="left:60%"></em></div><span class="num">.95</span><span class="pill" style="--c:var(--green)">Ready</span></div>
+        <div class="skill">Git<div class="bar"><i data-pct="90" style="--c:var(--yellow)"></i><em style="left:60%"></em></div><span class="num">.90</span><span class="pill" style="--c:var(--yellow)">Validate</span></div>
+        <div class="skill">SQL<div class="bar"><i data-pct="45" style="--c:var(--orange)"></i><em style="left:65%"></em></div><span class="num">.45</span><span class="pill" style="--c:var(--orange)">Learn</span></div>
+        <div class="plan"><div><b>Practice SQL</b><span>Learning · 4 h</span></div><div><b>Validate Git</b><span>Knowledge check · 15 min</span></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block" id="jobs" style="padding-top:0"><div class="wrap">
+    <div class="head reveal"><span class="mono">// Opportunities</span><h2>Find your next opportunity.</h2></div>
+    <div class="job-list reveal">
+      <a class="job" href="#"><span class="logo-sq" style="background:rgba(77,130,255,.15);color:var(--blue)">N</span><div><h3>Backend Engineering Intern</h3><p>Northwind Labs · Bengaluru</p></div><div class="tags"><span class="hit">Python</span><span class="hit">SQL</span><span>REST API</span></div><span class="src">LinkedIn</span><span class="arrow">→</span></a>
+      <a class="job" href="#"><span class="logo-sq" style="background:rgba(255,107,61,.15);color:var(--orange)">O</span><div><h3>Data Analyst Intern</h3><p>Orbit Analytics · Pune</p></div><div class="tags"><span class="hit">Python</span><span>Pandas</span><span class="hit">SQL</span></div><span class="src">Naukri</span><span class="arrow">→</span></a>
+      <a class="job" href="#"><span class="logo-sq" style="background:rgba(34,201,131,.15);color:var(--green)">L</span><div><h3>DevOps Trainee</h3><p>Lumen Cloud · Remote</p></div><div class="tags"><span class="hit">Docker</span><span>Linux</span><span>CI/CD</span></div><span class="src">Indeed</span><span class="arrow">→</span></a>
+    </div>
+  </div></section>
+
+  <section class="final" id="contact">
+    <div class="wrap reveal"><h2>Ready for liftoff?</h2><p class="lead">Create your free account and get your first readiness report in minutes.</p><a class="btn btn-light" href="#">Join the crew →</a></div>
+    <div class="horizon" aria-hidden="true"><div class="moon"></div><div id="cta-crew"></div></div>
+  </section>
+  <footer><div class="wrap"><span>© 2026 Propel — Career Advancement</span><span>A prototype, not a hiring prediction.</span></div></footer>
+
+  <script type="module">
+    import { crew, reveal, meters, switcher } from './shared.js';
+    crew(document.getElementById('hero-crew'));
+    crew(document.getElementById('cta-crew'));
+    reveal(); meters(); switcher('b');
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  </script>
+</body>
+</html>

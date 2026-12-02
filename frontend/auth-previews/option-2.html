@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option 2 · Moonwalk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Black sky + moon on the left, crisp white form on the right. */
+  :root {
+    --font-heading: 'Manrope', sans-serif; --font-body: 'Manrope', sans-serif;
+    --panel-bg: #ffffff; --text: #0f0f12; --muted: #6b6b76; --label: #2a2a33; --placeholder: #a5a5b0;
+    --field-bg: #fafafa; --field-border: #e4e4ea; --field-border-hover: #cfcfd8;
+    --accent: #111114; --ring: rgba(17,17,20,.1); --radius: 12px;
+    --tabs-bg: #f3f3f6; --tab-active-bg: #fff; --tab-active-text: #0f0f12;
+    --btn-bg: #111114; --btn-text: #fff;
+    --social-bg: #fff; --social-hover: #f6f6f8;
+  }
+  .scene { background: linear-gradient(#050507, #111119 70%); margin: 12px; border-radius: 24px; }
+  .stars { position: absolute; inset: 0;
+    background-image: radial-gradient(1.2px 1.2px at 30px 40px, #fff, transparent), radial-gradient(1px 1px at 140px 90px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 200px 20px, #fff, transparent), radial-gradient(1px 1px at 80px 170px, #ddd, transparent);
+    background-size: 240px 220px; opacity: .55; }
+  .earth { position: absolute; top: 9%; right: 12%; width: 9vmin; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #8fd3ff, #2b7fd1 55%, #0c2a55); box-shadow: 0 0 40px rgba(80,160,255,.35); }
+  .earth::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 70% 60%, rgba(84,180,110,.8) 0 18%, transparent 19%), radial-gradient(circle at 35% 70%, rgba(84,180,110,.7) 0 12%, transparent 13%); }
+  .moon { position: absolute; left: -20%; right: -20%; bottom: -62%; height: 90%; border-radius: 50%;
+    background: radial-gradient(circle at 30% 18%, rgba(0,0,0,.12) 0 3%, transparent 3.2%), radial-gradient(circle at 62% 10%, rgba(0,0,0,.1) 0 2%, transparent 2.2%),
+      radial-gradient(circle at 78% 22%, rgba(0,0,0,.1) 0 4%, transparent 4.2%), linear-gradient(#e9e7e1, #b9b6ad);
+    box-shadow: 0 -10px 80px rgba(255,255,255,.12); }
+  .caption { position: absolute; top: 28px; left: 32px; z-index: 2; color: #fff; }
+  .caption b { font-weight: 800; letter-spacing: .12em; font-size: 15px; }
+  .caption p { margin-top: 18px; font-size: clamp(22px, 2.3vw, 30px); font-weight: 700; line-height: 1.2; max-width: 320px; }
+  .caption span { color: #8a8a96; }
+
+  .crew { inset: auto 0 22% 0; height: 46%; display: flex; justify-content: center; align-items: flex-end; gap: 1.2vw; }
+  .astro { position: relative; width: clamp(78px, 9.5vw, 150px); }
+  .astro-1 { width: clamp(72px, 8.5vw, 136px); }
+  .astro-2 { width: clamp(88px, 10.5vw, 166px); }
+  .astro-3 { width: clamp(68px, 8vw, 128px); }
+  .astro-float { animation: bob 3.2s ease-in-out infinite; transform-origin: bottom center; }
+  .astro-2 .astro-float { animation-delay: -.8s; } .astro-3 .astro-float { animation-delay: -1.6s; } .astro-4 .astro-float { animation-delay: -2.4s; }
+  @keyframes bob { 50% { transform: translateY(-6px) scaleY(1.01); } }
+  .astro::after { content: ''; position: absolute; left: 15%; right: 15%; bottom: -6px; height: 10px; border-radius: 50%; background: rgba(0,0,0,.22); filter: blur(3px); }
+  @media (max-width: 860px) { .scene { margin: 8px 8px 0; } .caption p { display: none; } .crew { bottom: 18%; } }
+</style>
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="scene" aria-hidden="true">
+      <div class="stars"></div><div class="earth"></div><div class="moon"></div>
+      <div class="caption"><b>PROPEL</b><p>One small step for you. <span>One giant leap for your career.</span></p></div>
+      <div class="crew" id="crew"></div>
+    </section>
+    <section class="panel"><div class="auth" id="auth"></div></section>
+  </main>
+  <script type="module">
+    import { initCrew, initAuth, mountSwitcher } from './crew.js';
+    const base = { suit: '#F7F6F2', pack: '#D9D6CD', panel: '#E4E1D8', trim: '#9b978c', visor: '#1a1714' };
+    const crew = initCrew(document.getElementById('crew'), [
+      { ...base, accent: '#FF6B3D' }, { ...base, accent: '#2F6BFF' },
+      { ...base, accent: '#12B76A' }, { ...base, accent: '#F5B400' },
+    ], { peekIndex: 2 });
+    initAuth(document.getElementById('auth'), crew);
+    mountSwitcher(2);
+  </script>
+</body>
+</html>

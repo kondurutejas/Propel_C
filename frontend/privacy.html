@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="same-origin">
+  <title>Privacy Policy | Propel</title>
+  <meta name="description" content="What Propel collects, why, where it goes and how to have it removed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/legal.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="legal-top">
+    <a class="legal-brand" href="/">PROPEL</a>
+    <nav aria-label="Legal">
+      <a href="/privacy.html" aria-current="page">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/">Back to Propel</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Last updated: <span class="fill">[date of publication]</span></p>
+
+    <div class="draft" role="note">
+      <strong>Before you publish this page:</strong> replace every highlighted item in brackets with your real details, and have
+      the final text checked by someone qualified in the privacy law that applies to you (for example GDPR, the UK GDPR, India's
+      DPDP Act or California's CCPA). This text describes what the Propel code does today. If you change the code, change this page.
+    </div>
+
+    <p>This policy explains what information Propel collects when you use it, why, who else sees it and what you can ask us to do with it.
+      Propel is run by <span class="fill">[operator name or company]</span> ("we"). You can reach us at
+      <span class="fill">[privacy contact email]</span>.</p>
+
+    <h2 id="short">The short version</h2>
+    <ul>
+      <li>We keep your account details, the skills Propel detects, and the results you create inside the app.</li>
+      <li>Your resume file is read once to find skills and is then discarded. We do not save the file or its full text.</li>
+      <li>We do not sell your information and we do not run advertising or analytics trackers.</li>
+      <li>A match score is an estimate from the evidence you give us. It is not a hiring decision and we do not share it with employers.</li>
+    </ul>
+
+    <h2 id="collect">What we collect</h2>
+    <table>
+      <thead><tr><th scope="col">Information</th><th scope="col">When</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><td>Email address, a username made from it, and your password (stored only as a one-way hash)</td><td>You create an account</td><td>To sign you in and keep your work separate from other people's</td></tr>
+        <tr><td>A sign-in token</td><td>You sign in</td><td>To keep you signed in. It expires after <span class="fill">[14]</span> days or when you sign out</td></tr>
+        <tr><td>Career goal and the role and targets you choose</td><td>You pick a job type or set targets</td><td>To compare your evidence against that role</td></tr>
+        <tr><td>Skill names found in your resume, with the date of upload</td><td>You upload a resume</td><td>To include your resume as one source of evidence in your score</td></tr>
+        <tr><td>Public GitHub repository name and its main language; Codeforces handle and rating</td><td>You link them</td><td>To add them as evidence. See "Other services" below</td></tr>
+        <tr><td>Evidence you enter by hand, including notes and dates</td><td>You add evidence</td><td>To calculate your score</td></tr>
+        <tr><td>Skill check attempts and results; completed activities and checklist items</td><td>You take a check or mark an item done</td><td>To track progress and update your score</td></tr>
+        <tr><td>Score history: your match score, readiness, skills ready and target name, with the date, each time one of them changes (up to 200 entries)</td><td>Your score changes</td><td>To show your present and previous scores on your profile</td></tr>
+        <tr><td>Notifications we create for you, such as job matches and level changes</td><td>While you use the app</td><td>To show you what changed</td></tr>
+        <tr><td>Job search terms and location</td><td>You fetch jobs</td><td>To look up listings for you</td></tr>
+        <tr><td>Name, email, subject and message</td><td>You use the contact form</td><td>To reply to you</td></tr>
+        <tr><td>IP address and basic request details</td><td>Every request</td><td>To limit abuse (for example, too many sign-in attempts) and to keep the service running</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Your resume</h3>
+    <p>When you upload a PDF, DOCX or TXT resume, our server reads the text in memory, looks for skills from Propel's skill list, saves
+      only the names of the skills it found and then discards the file. The file and its full text are not written to our database.
+      Uploading a new resume replaces the skills found in the previous one. Your web host may keep temporary copies of uploads for a short
+      time while a request is processed; <span class="fill">[confirm your host's behaviour]</span>.</p>
+
+    <h2 id="device">What is stored on your device</h2>
+    <p>Propel stores your sign-in token and basic account details (username and email) in your browser's local storage so you stay signed
+      in. Signing out removes them. Propel does not set advertising or analytics cookies. If you use the site's admin area, Django sets a
+      session cookie and a CSRF security cookie, which are needed for that area to work.</p>
+
+    <h2 id="others">Other services we contact</h2>
+    <ul>
+      <li><strong>Google Fonts.</strong> Pages load fonts from Google's servers, so Google receives your IP address and browser details when
+        a page loads. See <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</li>
+      <li><strong>GitHub.</strong> When you link a repository, our server asks GitHub's public API about that repository. Your own account
+        details are not sent.</li>
+      <li><strong>Codeforces.</strong> When you link a handle, our server asks Codeforces' public API for that handle's rating history.</li>
+      <li><strong>Adzuna.</strong> Job listings come from the Adzuna job search API. When listings are fetched, our server sends a
+        search term and location to Adzuna. Your account details are not sent. Opening a listing takes you to Adzuna, where
+        <a href="https://www.adzuna.co.uk/terms-and-conditions.html" rel="noopener">Adzuna's own terms</a> apply.</li>
+      <li><strong>Hosting.</strong> Our service runs on <span class="fill">[hosting provider and region]</span>, which stores the data
+        described here on our behalf.</li>
+    </ul>
+    <p>We do not sell or rent your information, and we do not share it with employers or recruiters.</p>
+
+    <h2 id="keep">How long we keep it</h2>
+    <p>We keep your account data until you delete your account in Settings or ask us to delete it. Sign-in tokens expire after
+      <span class="fill">[14]</span> days. Contact form messages are kept for <span class="fill">[period]</span>. Server logs are kept for
+      <span class="fill">[period set by your host]</span>. Abuse-prevention counters tied to your IP address last a few minutes to an hour.</p>
+
+    <h2 id="rights">Your choices and rights</h2>
+    <ul>
+      <li>You can replace your resume skills at any time by uploading a new resume.</li>
+      <li>You can clear your notifications from the notifications panel.</li>
+      <li>In your account's Settings you can change your email and career goal, change your password (which signs you out on every
+        other device), download a copy of your data as a JSON file, sign out everywhere, and delete your account. Deleting your account
+        immediately removes it and everything linked to it: evidence, scores, score history, checks and notifications.</li>
+      <li>Messages you sent through the contact form are stored separately and are not removed when you delete your account. To have
+        them removed, or for anything Settings does not cover, write to <span class="fill">[privacy contact email]</span> and we will
+        respond within <span class="fill">[30]</span> days.</li>
+      <li>Depending on where you live, you may also have the right to object, restrict processing, or complain to your data protection
+        authority.</li>
+    </ul>
+
+    <h2 id="security">Security</h2>
+    <p>Passwords are stored only as salted hashes. Connections use HTTPS in production. Sign-in attempts and form submissions are
+      rate limited, sign-in tokens expire, and each person can only see their own data. No system is perfectly secure, so please use a
+      password you do not use anywhere else.</p>
+
+    <h2 id="legal-basis">Legal basis</h2>
+    <p><span class="fill">[If you serve people in the EU or UK: state the lawful basis for each use, usually "performance of a contract"
+      for account and scoring features and "legitimate interests" for abuse prevention. Have this reviewed.]</span></p>
+
+    <h2 id="children">Children</h2>
+    <p>Propel is not meant for anyone under <span class="fill">[16]</span>. If you believe a child has created an account, contact us and
+      we will delete it.</p>
+
+    <h2 id="changes">Changes to this policy</h2>
+    <p>If we change how we handle your information, we will update this page and the date at the top. For significant changes we will
+      also tell signed-in users inside the app.</p>
+  </main>
+
+  <footer class="legal-foot">
+    <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a> · <a href="/">Propel</a>
+  </footer>
+</body>
+</html>

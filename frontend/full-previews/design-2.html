@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design 2 · Mission Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components.css">
+<style>
+  :root {
+    --font: 'Manrope', system-ui, sans-serif;
+    --bg: #0b0c10; --text: #eceef2; --muted: #8a8f9c;
+    --glass: rgba(255,255,255,.045); --glass-2: rgba(255,255,255,.06); --glass-strong: rgba(22,24,30,.88);
+    --stroke: rgba(255,255,255,.09); --blur: 18px; --track: rgba(255,255,255,.08);
+    --accent: #FF8A3D; --accent-ink: #1a0d03; --ok: #3DDC97; --warn: #F5C451; --bad: #FF6B6B;
+    --r: 18px; --shadow: 0 10px 40px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.06); --shadow-hover: 0 24px 60px rgba(255,138,61,.16), inset 0 1px 0 rgba(255,255,255,.1);
+    --ring-hole: #121318;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .aurora { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .aurora i { position: absolute; border-radius: 50%; filter: blur(100px); }
+  .aurora i:nth-child(1) { width: 600px; height: 400px; right: -100px; top: -160px; background: rgba(255,138,61,.28); }
+  .aurora i:nth-child(2) { width: 500px; height: 500px; left: 20%; bottom: -260px; background: rgba(61,220,151,.16); }
+  .aurora::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 44px 44px; mask: radial-gradient(ellipse at 50% 0%, #000, transparent 70%); }
+
+  .app { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+  .side { position: sticky; top: 0; height: 100vh; padding: 14px; }
+  .side-in { height: 100%; display: flex; flex-direction: column; padding: 18px 12px; border-radius: 22px; }
+  .logo { display: flex; gap: 10px; align-items: center; font-weight: 800; letter-spacing: .14em; font-size: 14px; padding: 0 8px 22px; }
+  .logo b { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #FF8A3D, #FF5E5E); display: grid; place-items: center; font-size: 15px; }
+  .menu { display: grid; gap: 2px; }
+  .menu a { display: flex; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--muted); transition: background .2s, color .2s; }
+  .menu a:hover { background: var(--glass-2); color: var(--text); }
+  .menu a.on { background: var(--glass-2); color: var(--text); box-shadow: inset 2px 0 0 var(--accent); }
+  .menu a em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--glass-2); }
+  .menu .label { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--muted); padding: 18px 12px 8px; opacity: .7; }
+  .side-foot { margin-top: auto; padding: 14px; border-radius: 16px; background: var(--glass-2); font-size: 13px; }
+  .side-foot b { display: block; } .side-foot p { color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
+  .meter { height: 6px; border-radius: 9px; background: var(--track); overflow: hidden; } .meter i { display: block; height: 100%; background: var(--accent); border-radius: inherit; transition: width 1s; }
+
+  .main { padding: 14px 20px 80px 6px; min-width: 0; }
+  .top { position: sticky; top: 14px; z-index: 50; display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 20px; border-radius: 18px; }
+  .top h1 { font-size: 18px; } .top p { font-size: 12px; color: var(--muted); }
+  .top .search { max-width: 340px; margin-left: auto; height: 42px; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: linear-gradient(135deg, #FF8A3D, #FFB86B); color: #1a0d03; }
+
+  .grid { display: grid; gap: 16px; margin-top: 16px; }
+  .welcome { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; min-height: 260px; padding: 30px 34px; border-radius: 24px; background: linear-gradient(120deg, rgba(255,138,61,.16), rgba(255,255,255,.03) 60%), var(--glass); }
+  .welcome h2 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.02em; line-height: 1.1; }
+  .welcome p { color: var(--muted); margin: 10px 0 20px; max-width: 46ch; }
+  .welcome .cta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .scene { position: relative; align-self: stretch; margin: -30px -34px -30px 0; min-height: 260px; background: radial-gradient(circle at 70% 20%, rgba(255,255,255,.08), transparent 40%), linear-gradient(#06070a, #111218); border-left: 1px solid var(--stroke); overflow: hidden; }
+  .scene .moon { position: absolute; left: -30%; right: -30%; bottom: -150%; height: 210%; border-radius: 50%; background: linear-gradient(#e2dfd6, #9e9a90); box-shadow: 0 -10px 60px rgba(255,255,255,.12); }
+  .scene .crew { position: absolute; left: 0; right: 0; bottom: 24%; }
+  .scene .stars { position: absolute; inset: 0; opacity: .5; background-image: radial-gradient(1px 1px at 30px 40px, #fff, transparent), radial-gradient(1.4px 1.4px at 140px 90px, #fff, transparent), radial-gradient(1px 1px at 200px 20px, #fff, transparent); background-size: 220px 160px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .kpi { padding: 18px 20px; display: grid; gap: 4px; }
+  .kpi header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .kpi header i { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-style: normal; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+  .kpi b { font-size: 34px; font-weight: 800; letter-spacing: -.03em; }
+  .spark { height: 30px; } .spark path { fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; } .spark path + path { fill: color-mix(in srgb, var(--c) 14%, transparent); stroke: none; }
+  .kpi small { font-size: 12px; color: var(--muted); }
+
+  .panel { padding: 22px; border-radius: 22px; }
+  .panel-h { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .panel-h h3 { font-size: 18px; } .panel-h p { font-size: 13px; color: var(--muted); }
+  .panel-h .mono { font-size: 11px; color: var(--accent); letter-spacing: .12em; }
+  .panel .resume-grid .glass, .panel .t-col, .panel .job { --glass: rgba(255,255,255,.035); box-shadow: none; }
+  .two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
+  .feed { list-style: none; display: grid; gap: 4px; }
+  .feed li { display: flex; gap: 12px; padding: 12px; border-radius: 12px; font-size: 13px; transition: background .2s; }
+  .feed li:hover { background: var(--glass-2); }
+  .feed i { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-style: normal; background: var(--glass-2); }
+  .feed b { display: block; font-size: 13px; } .feed span { color: var(--muted); font-size: 12px; }
+  .sources { display: grid; gap: 12px; }
+  .srow { display: grid; grid-template-columns: 80px 1fr 30px; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; }
+  .srow .meter i { background: var(--c); }
+
+  .burger { display: none; }
+  @media (max-width: 1100px) { .kpis { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) {
+    .app { grid-template-columns: 1fr; } .side { display: none; } .main { padding: 10px 12px 80px; }
+    .welcome { grid-template-columns: 1fr; padding: 24px; } .scene { margin: 20px -24px -24px; border-left: 0; border-top: 1px solid var(--stroke); min-height: 200px; }
+    .top .search { display: none; } .top .bell-wrap { margin-left: auto; }
+  }
+  @media (max-width: 520px) { .kpis { grid-template-columns: 1fr 1fr; gap: 10px; } .kpi b { font-size: 26px; } .panel { padding: 16px; } }
+</style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i data-depth="0.1"></i><i data-depth="-0.15"></i></div>
+  <div class="app">
+    <aside class="side"><div class="side-in glass">
+      <div class="logo"><b>🚀</b>PROPEL</div>
+      <nav class="menu">
+        <a href="#top" class="on"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+        <a href="#resume"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Resume score<em data-stat="readiness" data-suffix="%"></em></a>
+        <a href="#jobs"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Jobs<em data-stat="jobs"></em></a>
+        <a href="#apps"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Applications<em data-stat="applied"></em></a>
+        <span class="label">SOURCES</span>
+        <a href="#jobs">LinkedIn<em data-stat="linkedin"></em></a><a href="#jobs">Naukri<em data-stat="naukri"></em></a><a href="#jobs">Indeed<em data-stat="indeed"></em></a>
+      </nav>
+      <div class="side-foot"><b>Profile strength</b><p>Upload your resume to boost it</p><div class="meter"><i id="strength" style="width:35%"></i></div></div>
+    </div></aside>
+
+    <main class="main" id="top">
+      <header class="top glass">
+        <div><h1>Good evening, explorer 👋</h1><p>Here's your mission status for today.</p></div>
+        <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Search jobs, skills…" aria-label="Search"></label>
+        <div class="bell-wrap" id="bell"></div><span class="avatar">E</span>
+      </header>
+
+      <div class="grid">
+        <section class="welcome glass" data-s3d>
+          <div><span class="mono" style="font-size:11px;color:var(--accent);letter-spacing:.12em">// MISSION BRIEFING</span>
+            <h2>Let's find the roles you already match.</h2>
+            <p>Score your resume to unlock job matches, then track every application from here.</p>
+            <div class="cta"><a class="btn-primary" href="#resume">Score my resume</a><a class="btn-ghost" href="#jobs">See jobs</a></div></div>
+          <div class="scene" aria-hidden="true"><div class="stars"></div><div class="moon"></div><div id="crew"></div></div>
+        </section>
+
+        <div class="kpis">
+          <div class="kpi glass" data-tilt data-s3d="flip" style="--c:var(--accent)"><header>Jobs found<i>💼</i></header><b data-stat="jobs"></b><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 24 L15 20 L30 22 L45 14 L60 16 L75 8 L100 4"/><path d="M0 24 L15 20 L30 22 L45 14 L60 16 L75 8 L100 4 V30 H0Z"/></svg><small>+3 since yesterday</small></div>
+          <div class="kpi glass" data-tilt data-s3d="flip" style="--c:var(--ok)"><header>Applications<i>📨</i></header><b data-stat="applied"></b><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 26 L20 26 L40 18 L60 18 L80 12 L100 10"/><path d="M0 26 L20 26 L40 18 L60 18 L80 12 L100 10 V30 H0Z"/></svg><small><span data-stat="interview"></span> at interview stage</small></div>
+          <div class="kpi glass" data-tilt data-s3d="flip" style="--c:var(--warn)"><header>Strong matches<i>🎯</i></header><b data-stat="matches"></b><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 28 L30 28 L50 22 L70 14 L100 6"/><path d="M0 28 L30 28 L50 22 L70 14 L100 6 V30 H0Z"/></svg><small>50%+ of skills on your resume</small></div>
+          <div class="kpi glass" data-tilt data-s3d="flip" style="--c:#A78BFA"><header>Coverage<i>🛰️</i></header><b data-stat="coverage" data-suffix="%"></b><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 14 L20 16 L40 12 L60 10 L80 8 L100 6"/><path d="M0 14 L20 16 L40 12 L60 10 L80 8 L100 6 V30 H0Z"/></svg><small>of target skill levels reached</small></div>
+        </div>
+
+        <section class="panel glass" id="resume" data-s3d>
+          <div class="panel-h"><div><span class="mono">01 · RESUME SCORE</span><h3>Upload your resume</h3><p>Skills are scored against Software Engineering with the Propel formula.</p></div></div>
+          <div id="resume-box"></div>
+        </section>
+
+        <div class="two">
+          <section class="panel glass" data-s3d="flip">
+            <div class="panel-h"><div><span class="mono">LIVE FEED</span><h3>Recent activity</h3></div></div>
+            <ul class="feed">
+              <li><i>💼</i><div><b>Northwind Labs posted Backend Engineering Intern</b><span>LinkedIn · 2 h ago</span></div></li>
+              <li><i>📨</i><div><b>Applied to Software Engineer Intern</b><span>Kestrel Systems · yesterday</span></div></li>
+              <li><i>🎤</i><div><b>Interview scheduled with Orbit Analytics</b><span>Thursday, 11:00</span></div></li>
+              <li><i>🚀</i><div><b>Python reached Ready</b><span>Knowledge check · 92%</span></div></li>
+            </ul>
+          </section>
+          <section class="panel glass" data-s3d="flip">
+            <div class="panel-h"><div><span class="mono">SOURCES</span><h3>Jobs by site</h3></div></div>
+            <div class="sources">
+              <div class="srow" style="--c:#0A66C2">LinkedIn<div class="meter"><i style="width:33%"></i></div><span data-stat="linkedin"></span></div>
+              <div class="srow" style="--c:#3C6CF4">Naukri<div class="meter"><i style="width:33%"></i></div><span data-stat="naukri"></span></div>
+              <div class="srow" style="--c:#7A8CFF">Indeed<div class="meter"><i style="width:33%"></i></div><span data-stat="indeed"></span></div>
+            </div>
+            <p class="fine" style="margin-top:16px">Refresh to fetch live listings. Some portals may block automated fetching.</p>
+          </section>
+        </div>
+
+        <section class="panel glass" id="jobs" data-section="jobs" data-s3d>
+          <div class="panel-h"><div><span class="mono">02 · JOBS</span><h3>All opportunities</h3><p>Click any job for pay, details and your skill match.</p></div><button class="btn-ghost sm">↻ Refresh jobs</button></div>
+          <div id="jobs-box"></div>
+        </section>
+
+        <section class="panel glass" id="apps" data-s3d>
+          <div class="panel-h"><div><span class="mono">03 · APPLICATIONS</span><h3>Application pipeline</h3><p><span data-stat="applied"></span> active applications · <span data-stat="saved"></span> saved</p></div></div>
+          <div id="tracker-box"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { mountNotifications, mountResume, mountJobs, mountTracker, mountCrew, onChange, boot } from './app.js';
+    mountNotifications(document.getElementById('bell'));
+    mountResume(document.getElementById('resume-box'));
+    mountJobs(document.getElementById('jobs-box'));
+    mountTracker(document.getElementById('tracker-box'));
+    mountCrew(document.getElementById('crew'));
+    onChange((s) => { document.getElementById('strength').style.width = s.resumeDone ? '80%' : '35%'; });
+    boot(2);
+  </script>
+</body>
+</html>

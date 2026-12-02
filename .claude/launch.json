@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "export DJANGO_DEBUG=1; .venv/bin/python backend/manage.py migrate && exec .venv/bin/python backend/manage.py runserver 127.0.0.1:8020 --noreload"
+      ],
+      "port": 8020
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd frontend && PROPEL_API_URL=http://127.0.0.1:8020 exec npx vite --host 127.0.0.1 --port 3000 --strictPort"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "auth-previews",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "-d",
+        "frontend/auth-previews"
+      ],
+      "port": 8765
+    }
+  ]
+}

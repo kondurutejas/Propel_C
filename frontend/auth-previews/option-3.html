@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option 3 · Crew Photo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Playful flat colour: coloured suits huddled together, chunky cream form. */
+  :root {
+    --font-heading: 'Bricolage Grotesque', sans-serif; --font-body: 'Nunito', sans-serif;
+    --panel-bg: #FFF8EE; --text: #1d1a2b; --muted: #6f6880; --label: #1d1a2b; --placeholder: #aaa2b5;
+    --field-bg: #fff; --field-border: #1d1a2b; --accent: #5B4BDB; --ring: rgba(91,75,219,.18); --radius: 14px;
+    --tabs-bg: #fff; --tab-active-bg: #1d1a2b; --tab-active-text: #fff;
+    --btn-bg: #5B4BDB; --btn-text: #fff;
+    --social-bg: #fff; --social-hover: #F3EEFF;
+  }
+  .field input, .btn-social, .btn-continue, .auth-tabs { border: 2px solid #1d1a2b; }
+  .btn-continue { box-shadow: 4px 4px 0 #1d1a2b; }
+  .btn-continue:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 #1d1a2b; }
+  .btn-social { box-shadow: 3px 3px 0 #1d1a2b; }
+  .field input:focus { box-shadow: 3px 3px 0 #5B4BDB; }
+  .auth-tabs-pill { box-shadow: none; }
+  .auth-title { font-weight: 800; font-size: clamp(30px, 3.4vw, 40px); }
+
+  .scene { background: #FF8A5B; }
+  .blob { position: absolute; border-radius: 50%; }
+  .blob-a { width: 60%; aspect-ratio: 1; left: -15%; top: -18%; background: #FFB38F; }
+  .blob-b { width: 40%; aspect-ratio: 1; right: -8%; top: 18%; background: #FF7443; }
+  .sparkle { position: absolute; color: #FFF8EE; font-size: 28px; animation: spin 8s linear infinite; }
+  @keyframes spin { to { rotate: 360deg; } }
+  .logo { position: absolute; top: 28px; left: 32px; z-index: 2; font: 800 22px 'Bricolage Grotesque'; color: #1d1a2b; }
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: #1d1a2b; }
+
+  .crew { inset: auto 0 18% 0; height: 70%; }
+  .astro-float { animation: sway 4s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes sway { 50% { transform: rotate(var(--sw, 2deg)); } }
+  /* huddled group photo, overlapping */
+  .astro-1 { width: 30%; left: 6%; bottom: -2%; z-index: 2; --sw: -2deg; }
+  .astro-2 { width: 25%; left: 28%; bottom: 14%; z-index: 1; }
+  .astro-3 { width: 34%; left: 44%; bottom: -4%; z-index: 3; --sw: 1.5deg; }
+  .astro-4 { width: 22%; left: 72%; bottom: 8%; z-index: 2; --sw: -3deg; }
+  .astro-2 .astro-float { animation-delay: -1s; } .astro-3 .astro-float { animation-delay: -2s; } .astro-4 .astro-float { animation-delay: -3s; }
+  .astro-svg { filter: drop-shadow(0 6px 0 rgba(29,26,43,.18)); }
+  @media (max-width: 860px) { .crew { height: 80%; } }
+</style>
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="scene" aria-hidden="true">
+      <div class="blob blob-a"></div><div class="blob blob-b"></div>
+      <span class="sparkle" style="top:16%;right:14%">✦</span><span class="sparkle" style="top:34%;left:12%;font-size:18px">✦</span>
+      <div class="logo">propel.</div>
+      <div class="crew" id="crew"></div>
+      <div class="ground"></div>
+    </section>
+    <section class="panel"><div class="auth" id="auth"></div></section>
+  </main>
+  <script type="module">
+    import { initCrew, initAuth, mountSwitcher } from './crew.js';
+    const visor = '#15121F';
+    const crew = initCrew(document.getElementById('crew'), [
+      { suit: '#5B4BDB', pack: '#4335B5', panel: '#4335B5', trim: '#2E2380', visor, accent: '#FFD23F' },
+      { suit: '#FFD23F', pack: '#E5B300', panel: '#F0C21C', trim: '#B88E00', visor, accent: '#FF5E8A' },
+      { suit: '#1F1D2E', pack: '#100F1A', panel: '#33304A', trim: '#000', visor: '#2E2B45', accent: '#4ECDC4' },
+      { suit: '#F4F1EA', pack: '#DAD5C9', panel: '#E3DED2', trim: '#9b958a', visor, accent: '#5B4BDB' },
+    ], { peekIndex: 3 });
+    initAuth(document.getElementById('auth'), crew);
+    mountSwitcher(3);
+  </script>
+</body>
+</html>

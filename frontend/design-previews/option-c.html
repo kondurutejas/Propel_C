@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option C · Lunar Bento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  @property --pct { syntax: '<number>'; inherits: true; initial-value: 0; }
+  :root {
+    --bg: #F3F0E8; --tile: #FBFAF6; --ink: #17150F; --muted: #77726A; --line: #E2DDD1;
+    --space: #0c0b10; --dust: #e9e7e1;
+    --orange: #FF6B3D; --blue: #2F6BFF; --green: #12B76A; --yellow: #F5B400;
+  }
+  body { font-family: 'Manrope', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+  .wrap { width: min(1240px, 100% - 32px); margin-inline: auto; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-style: italic; letter-spacing: -.01em; }
+  h1, h2, h3 { letter-spacing: -.025em; line-height: 1.02; }
+  h2 { font-size: clamp(34px, 4.6vw, 60px); font-weight: 800; }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 15px; transition: transform .15s, background .2s; }
+  .btn:active { transform: scale(.98); }
+  .btn-ink { background: var(--ink); color: var(--bg); } .btn-ink:hover { background: #2c2920; }
+  .btn-line { border: 1.5px solid var(--ink); } .btn-line:hover { background: var(--ink); color: var(--bg); }
+
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+  .logo span { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+  .links { display: flex; gap: 6px; padding: 5px; border-radius: 99px; background: var(--tile); border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+  .links a { padding: 7px 14px; border-radius: 99px; } .links a:hover { background: var(--bg); }
+  .nav .btn { height: 42px; }
+
+  /* bento */
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(150px, auto); gap: 14px; }
+  .tile { background: var(--tile); border: 1px solid var(--line); border-radius: 26px; padding: 26px; position: relative; overflow: hidden; transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; }
+  .tile:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(23,21,15,.08); }
+  .t-hero { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .t-hero h1 { font-size: clamp(44px, 5.8vw, 84px); font-weight: 800; }
+  .t-hero h1 .serif { font-size: 1.08em; }
+  .t-hero p { font-size: 17px; max-width: 42ch; }
+  .t-hero .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .t-space { grid-column: span 2; grid-row: span 2; background: linear-gradient(#050507, #16151d 75%); border: 0; color: #fff; min-height: 420px; }
+  .t-space .stars { position: absolute; inset: 0; opacity: .55; background-image: radial-gradient(1.2px 1.2px at 30px 40px, #fff, transparent), radial-gradient(1px 1px at 140px 90px, #fff, transparent), radial-gradient(1.5px 1.5px at 200px 20px, #fff, transparent); background-size: 240px 220px; }
+  .t-space .earth { position: absolute; top: 12%; right: 12%; width: 12%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8fd3ff, #2b7fd1 55%, #0c2a55); box-shadow: 0 0 40px rgba(80,160,255,.35); }
+  .t-space .moon { position: absolute; left: -20%; right: -20%; bottom: -66%; height: 95%; border-radius: 50%; background: radial-gradient(circle at 30% 14%, rgba(0,0,0,.12) 0 3%, transparent 3.2%), radial-gradient(circle at 70% 18%, rgba(0,0,0,.1) 0 4%, transparent 4.2%), linear-gradient(var(--dust), #b9b6ad); }
+  .t-space .crew { position: absolute; left: 0; right: 0; bottom: 22%; }
+  .t-space .label { position: relative; z-index: 1; font-size: 13px; color: #a9a7b3; }
+  .t-space .label b { color: #fff; }
+
+  .t-ring { display: flex; gap: 18px; align-items: center; }
+  .ring { width: 92px; aspect-ratio: 1; border-radius: 50%; flex: none; display: grid; place-items: center; transition: --pct 1.4s cubic-bezier(.16,1,.3,1); background: conic-gradient(var(--ink) calc(var(--pct) * 1%), var(--line) 0); -webkit-mask: radial-gradient(circle, transparent 58%, #000 59%); mask: radial-gradient(circle, transparent 58%, #000 59%); }
+  .ring-wrap { position: relative; } .ring-wrap b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 800; }
+  .t-ring h3 { font-size: 17px; } .t-ring p { font-size: 13px; }
+  .t-next { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .t-next .k { font-size: 13px; opacity: .85; } .t-next h3 { font-size: 26px; margin: 6px 0 10px; } .t-next .serif { font-size: 32px; }
+  .t-stat b { display: block; font-size: 44px; font-weight: 800; letter-spacing: -.03em; } .t-stat span { font-size: 14px; }
+  .t-src { display: flex; flex-direction: column; justify-content: space-between; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chips span { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); font-size: 13px; font-weight: 700; }
+
+  section.block { padding: 100px 0; }
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 44px; }
+  .sec-head p { font-size: 17px; max-width: 46ch; justify-self: end; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--ink); }
+  .step { padding: 26px 22px 0 0; }
+  .step .n { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 64px; line-height: 1; display: block; margin-bottom: 18px; }
+  .step h3 { font-size: 19px; margin-bottom: 8px; } .step p { font-size: 14px; color: var(--muted); }
+
+  /* moon-phase skills */
+  .moons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .mtile { text-align: center; }
+  .phase { --c: var(--ink); width: 120px; aspect-ratio: 1; margin: 6px auto 18px; border-radius: 50%; position: relative; transition: --pct 1.4s cubic-bezier(.16,1,.3,1);
+    background: linear-gradient(90deg, var(--dust) calc(var(--pct) * 1%), #2a2830 0); box-shadow: inset -6px -6px 0 rgba(0,0,0,.18), 0 10px 30px rgba(23,21,15,.18); }
+  .phase::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(0,0,0,.12) 0 8%, transparent 8.5%), radial-gradient(circle at 65% 62%, rgba(0,0,0,.1) 0 11%, transparent 11.5%); }
+  .phase .tgt { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--c); border-radius: 2px; }
+  .mtile h3 { font-size: 20px; } .mtile p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .badge { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px; }
+  .b-ready { background: #dff3e8; color: #0b7a47; } .b-validate { background: #fbefc8; color: #7d5b00; } .b-learn { background: #ffe1d6; color: #b8411b; }
+
+  .jobs { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
+  .job { display: flex; flex-direction: column; gap: 14px; justify-content: space-between; min-height: 230px; }
+  .job.feature { background: var(--space); color: #fff; border: 0; }
+  .job.feature p { color: #a9a7b3; }
+  .job h3 { font-size: 22px; } .job p { font-size: 14px; }
+  .job .top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+  .match { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 44px; line-height: 1; }
+
+  .final { background: var(--ink); color: var(--bg); border-radius: 36px; padding: 80px 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
+  .final h2 { font-size: clamp(40px, 5.4vw, 76px); }
+  .final p { color: #b5b0a5; margin: 16px 0 28px; font-size: 17px; }
+  .final .btn-ink { background: var(--bg); color: var(--ink); }
+  .final .orb { position: relative; aspect-ratio: 1; max-width: 340px; width: 100%; justify-self: center; border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgba(0,0,0,.12) 0 7%, transparent 7.5%), radial-gradient(circle at 66% 60%, rgba(0,0,0,.1) 0 10%, transparent 10.5%), linear-gradient(135deg, var(--dust), #a9a59b); box-shadow: 0 0 120px rgba(233,231,225,.2); }
+  .final .orb .crew { position: absolute; left: 0; right: 0; top: -14%; }
+  footer { padding: 40px 0; font-size: 14px; color: var(--muted); } footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+  @media (max-width: 1000px) {
+    .links { display: none; }
+    .bento { grid-template-columns: 1fr 1fr; } .t-hero, .t-space { grid-column: span 2; grid-row: auto; }
+    .sec-head, .final { grid-template-columns: 1fr; } .sec-head p { justify-self: start; }
+    .steps, .moons { grid-template-columns: 1fr 1fr; row-gap: 30px; } .jobs { grid-template-columns: 1fr; }
+    section.block { padding: 70px 0; }
+  }
+  @media (max-width: 560px) {
+    .bento { grid-template-columns: 1fr; } .t-hero, .t-space { grid-column: auto; }
+    .phase { width: 96px; } .tile { padding: 20px; } .final { padding: 48px 22px; }
+  }
+</style>
+</head>
+<body>
+  <header class="nav"><div class="wrap">
+    <a class="logo" href="#">propel<span>.</span></a>
+    <nav class="links"><a href="#how">How it works</a><a href="#ready">Readiness</a><a href="#jobs">Jobs</a><a href="#contact">Contact</a></nav>
+    <a class="btn btn-ink" href="#">Sign in</a>
+  </div></header>
+
+  <main class="wrap">
+    <div class="bento">
+      <div class="tile t-hero reveal">
+        <span class="muted" style="font-weight:700;font-size:14px">● Evidence-led career readiness</span>
+        <h1>Launch your career <span class="serif">into orbit.</span></h1>
+        <div><p class="muted">See how ready you are for your target role, prove it with real evidence, and follow the shortest plan to close the gaps.</p>
+        <div class="cta" style="margin-top:22px"><a class="btn btn-ink" href="#">Get started →</a><a class="btn btn-line" href="#jobs">Explore jobs</a></div></div>
+      </div>
+      <div class="tile t-space reveal" aria-hidden="true">
+        <div class="stars"></div><div class="earth"></div><div class="moon"></div>
+        <p class="label"><b>The crew</b> · click them</p>
+        <div id="hero-crew"></div>
+      </div>
+      <div class="tile t-ring reveal" data-meters><div class="ring-wrap"><div class="ring" data-pct="50"></div><b>50%</b></div><div><h3>Backend Intern</h3><p class="muted">2 of 4 competencies ready · coverage 92%</p></div></div>
+      <div class="tile t-next reveal"><span class="k">Next best step</span><h3>Practice <span class="serif">SQL</span></h3><span class="k">4 hours · then validate</span></div>
+      <div class="tile t-stat reveal"><b>71</b><span class="muted">competencies across 8 career paths</span></div>
+      <div class="tile t-src reveal"><span class="muted" style="font-size:14px">Evidence & jobs from</span><div class="chips"><span>GitHub</span><span>Codeforces</span><span>LinkedIn</span><span>Naukri</span><span>Indeed</span></div></div>
+    </div>
+  </main>
+
+  <section class="block" id="how"><div class="wrap">
+    <div class="sec-head reveal"><h2>Mission control <span class="serif">for your career.</span></h2><p class="muted">Four steps from "am I ready?" to a plan you can actually follow.</p></div>
+    <div class="steps reveal">
+      <div class="step"><span class="n">01</span><h3>Pick a destination</h3><p>Choose a role or paste a job description.</p></div>
+      <div class="step"><span class="n">02</span><h3>Add your evidence</h3><p>Projects, GitHub, Codeforces, certificates, checks.</p></div>
+      <div class="step"><span class="n">03</span><h3>See your readiness</h3><p>Every score shows its sources and freshness.</p></div>
+      <div class="step"><span class="n">04</span><h3>Follow the plan</h3><p>Fewest actions or fewest hours to close the gaps.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block" id="ready" style="padding-top:0"><div class="wrap">
+    <div class="sec-head reveal"><h2>Every skill is <span class="serif">a moon.</span></h2><p class="muted">The lit part is your evidence score. The line is the target your role needs. Fill the moon past the line and pass the confidence checks to be ready.</p></div>
+    <div class="moons" data-meters>
+      <div class="tile mtile reveal"><div class="phase" data-pct="82"><i class="tgt" style="left:65%"></i></div><h3>Python</h3><p>0.82 of 0.65 target</p><span class="badge b-ready">Ready</span></div>
+      <div class="tile mtile reveal"><div class="phase" data-pct="95"><i class="tgt" style="left:60%"></i></div><h3>Docker</h3><p>0.95 of 0.60 target</p><span class="badge b-ready">Ready</span></div>
+      <div class="tile mtile reveal"><div class="phase" data-pct="90"><i class="tgt" style="left:60%"></i></div><h3>Git</h3><p>Self-rated only — needs proof</p><span class="badge b-validate">Validate</span></div>
+      <div class="tile mtile reveal"><div class="phase" data-pct="45"><i class="tgt" style="left:65%"></i></div><h3>SQL</h3><p>Evidence is 6 months old</p><span class="badge b-learn">Learn</span></div>
+    </div>
+  </div></section>
+
+  <section class="block" id="jobs" style="padding-top:0"><div class="wrap">
+    <div class="sec-head reveal"><h2>Find your next <span class="serif">opportunity.</span></h2><p class="muted">Pick any listing to turn it into a readiness target.</p></div>
+    <div class="jobs">
+      <a class="tile job feature reveal" href="#"><div class="top"><span>LinkedIn</span><span>Bengaluru · Hybrid</span></div><div><h3>Backend Engineering Intern</h3><p>Northwind Labs — Python, SQL, REST API, Git</p></div><div><span class="match">3 / 4</span><p>skills you already have</p></div></a>
+      <a class="tile job reveal" href="#"><div class="top"><span>Naukri</span><span>Pune</span></div><div><h3>Data Analyst Intern</h3><p class="muted">Orbit Analytics</p></div><span class="match">2 / 4</span></a>
+      <a class="tile job reveal" href="#"><div class="top"><span>Indeed</span><span>Remote</span></div><div><h3>DevOps Trainee</h3><p class="muted">Lumen Cloud</p></div><span class="match">2 / 4</span></a>
+    </div>
+  </div></section>
+
+  <section class="wrap" id="contact">
+    <div class="final reveal">
+      <div><h2>Ready for <span class="serif">liftoff?</span></h2><p>Create your free account and get your first readiness report in minutes.</p><a class="btn btn-ink" href="#">Join the crew →</a></div>
+      <div class="orb" aria-hidden="true"><div id="cta-crew"></div></div>
+    </div>
+  </section>
+  <footer><div class="wrap"><span>© 2026 Propel — Career Advancement</span><span>A prototype, not a hiring prediction.</span></div></footer>
+
+  <script type="module">
+    import { crew, reveal, meters, switcher } from './shared.js';
+    crew(document.getElementById('hero-crew'));
+    crew(document.getElementById('cta-crew'));
+    reveal(); meters(); switcher('c');
+  </script>
+</body>
+</html>

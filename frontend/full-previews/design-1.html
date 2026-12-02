@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design 1 · Orbit Glass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components.css">
+<style>
+  :root {
+    --font: 'Manrope', system-ui, sans-serif;
+    --bg: #05060d; --text: #eef0ff; --muted: #9298b8;
+    --glass: rgba(255,255,255,.055); --glass-2: rgba(255,255,255,.07); --glass-strong: rgba(18,20,38,.82);
+    --stroke: rgba(255,255,255,.11); --blur: 22px; --track: rgba(255,255,255,.1);
+    --accent: #7C8CFF; --accent-ink: #070818; --ok: #34D399; --warn: #FBBF24; --bad: #FB7185;
+    --r: 22px; --shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); --shadow-hover: 0 30px 80px rgba(70,80,255,.25), inset 0 1px 0 rgba(255,255,255,.12);
+    --ring-hole: #0c0e1d;
+  }
+  body { overflow-x: hidden; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .bgfx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .stars { position: absolute; inset: -50% 0 0; opacity: .6; background-image: radial-gradient(1.2px 1.2px at 30px 40px, #fff, transparent), radial-gradient(1px 1px at 140px 90px, #cfd6ff, transparent), radial-gradient(1.5px 1.5px at 200px 20px, #fff, transparent), radial-gradient(1px 1px at 80px 170px, #fff, transparent); background-size: 240px 220px; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+  .b1 { width: 620px; height: 620px; left: -180px; top: -120px; background: #3b3fd9; }
+  .b2 { width: 520px; height: 520px; right: -160px; top: 30vh; background: #8b2fd1; opacity: .4; }
+  .b3 { width: 480px; height: 480px; left: 30vw; top: 110vh; background: #0f8fb8; opacity: .3; }
+  .progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 300; background: linear-gradient(90deg, #7C8CFF, #C084FC, #34D399); transform-origin: 0 50%; transform: scaleX(0); }
+
+  .nav { position: fixed; top: 14px; left: 50%; translate: -50% 0; z-index: 100; width: min(1200px, calc(100% - 24px)); display: flex; align-items: center; gap: 20px; padding: 8px 8px 8px 20px; border-radius: 99px; }
+  .logo { font-weight: 800; letter-spacing: .16em; font-size: 14px; }
+  .links { display: flex; gap: 4px; margin-inline: auto; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .links a { padding: 8px 14px; border-radius: 99px; } .links a:hover { color: var(--text); background: var(--glass-2); }
+  .nav-r { display: flex; gap: 8px; align-items: center; } .nav-r .btn-primary { height: 42px; border-radius: 99px; }
+
+  .hero { position: relative; padding: 150px 0 0; text-align: center; overflow: hidden; }
+  .badge { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 99px; font-size: 13px; color: var(--muted); }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+  h1 { font-size: clamp(42px, 6.8vw, 88px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; margin: 22px auto 18px; max-width: 14ch; }
+  h1 span { background: linear-gradient(120deg, #a5b4ff, #e0b3ff 50%, #7ef0c7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 58ch; margin: 0 auto; }
+  .cta { display: flex; gap: 10px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+  .cta .btn-primary, .cta .btn-ghost { height: 52px; padding: 0 26px; border-radius: 99px; }
+  .src-strip { display: flex; gap: 10px; justify-content: center; margin-top: 30px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .src-strip span { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 99px; }
+  .src-strip b { color: var(--text); }
+
+  .stage3d { position: relative; margin: 60px auto 0; width: min(1080px, 100%); }
+  .mock { padding: 18px; border-radius: 26px; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 14px; text-align: left; --glass: rgba(255,255,255,.06); }
+  .mock .glass { padding: 16px; border-radius: 16px; box-shadow: none; }
+  .mock h4 { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  .m-ring { width: 110px; aspect-ratio: 1; border-radius: 50%; margin: 6px auto; background: conic-gradient(var(--accent) 62%, var(--track) 0); display: grid; place-items: center; position: relative; }
+  .m-ring::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #0f1124; } .m-ring b { position: relative; font-size: 24px; }
+  .m-row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--stroke); font-size: 13px; }
+  .m-row:first-of-type { border-top: 0; } .m-row span:last-child { margin-left: auto; color: var(--ok); font-weight: 800; }
+  .m-bar { height: 7px; border-radius: 9px; background: var(--track); margin: 8px 0 12px; } .m-bar i { display: block; height: 100%; border-radius: inherit; }
+  .horizon { position: relative; height: 230px; margin-top: -70px; z-index: -1; }
+  .horizon .moon { position: absolute; left: -30%; right: -30%; top: 90px; height: 600px; border-radius: 50%; background: radial-gradient(circle at 30% 6%, rgba(0,0,0,.14) 0 1.6%, transparent 1.8%), radial-gradient(circle at 66% 4%, rgba(0,0,0,.12) 0 1.2%, transparent 1.4%), linear-gradient(#d9d7e4, #6e6c86 30%, #05060d 60%); box-shadow: 0 -20px 120px rgba(160,170,255,.25); }
+  .horizon .crew { position: absolute; left: 0; right: 0; top: 10px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 10px; }
+  .kpi { padding: 22px; }
+  .kpi span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .kpi b { display: block; font-size: 38px; font-weight: 800; letter-spacing: -.03em; margin-top: 6px; }
+  .kpi small { font-size: 12px; color: var(--muted); }
+  .kpi .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+
+  section.sec { padding: 120px 0 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 30px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(32px, 4.4vw, 54px); letter-spacing: -.03em; line-height: 1.05; font-weight: 800; }
+  .sec-head p { color: var(--muted); max-width: 46ch; }
+  .num { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: .1em; display: block; margin-bottom: 12px; }
+  .final { margin: 140px auto 0; padding: 70px 30px; text-align: center; border-radius: 32px; position: relative; overflow: hidden; }
+  .final::before { content: ''; position: absolute; inset: -40%; background: conic-gradient(from 0deg, transparent, rgba(124,140,255,.25), transparent 30%); animation: spin 8s linear infinite; z-index: -1; }
+  .final h2 { font-size: clamp(32px, 4.6vw, 56px); letter-spacing: -.03em; }
+  .final p { color: var(--muted); margin: 10px 0 26px; }
+  footer { padding: 50px 0 80px; color: var(--muted); font-size: 14px; } footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) { .links { display: none; } .nav-r { margin-left: auto; } .mock { grid-template-columns: 1fr; } .mock > :not(:nth-child(2)) { display: none; } .kpis { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .nav-r .btn-primary { display: none; } .hero { padding-top: 120px; } section.sec { padding-top: 80px; } }
+</style>
+</head>
+<body>
+  <div class="progress-bar" data-progress></div>
+  <div class="bgfx" aria-hidden="true"><div class="stars" data-depth="-0.08"></div><div class="blob b1" data-depth="0.15"></div><div class="blob b2" data-depth="-0.1"></div><div class="blob b3" data-depth="-0.25"></div></div>
+
+  <header class="nav glass">
+    <a class="logo" href="#">PROPEL</a>
+    <nav class="links"><a href="#resume">Resume score</a><a href="#jobs">Jobs</a><a href="#apps">Applications</a></nav>
+    <div class="nav-r"><div id="bell"></div><a class="btn-primary sm" href="#">Sign in</a></div>
+  </header>
+
+  <section class="hero"><div class="wrap">
+    <span class="badge glass"><i></i>Evidence-led career readiness</span>
+    <h1>Launch your career <span>into orbit.</span></h1>
+    <p class="lead">Upload your resume, get an honest readiness score, and find the jobs you already match on LinkedIn, Naukri and Indeed.</p>
+    <div class="cta"><a class="btn-primary" href="#resume">Score my resume →</a><a class="btn-ghost" href="#jobs">Browse jobs</a></div>
+    <div class="src-strip"><span class="glass"><b data-stat="linkedin"></b> LinkedIn</span><span class="glass"><b data-stat="naukri"></b> Naukri</span><span class="glass"><b data-stat="indeed"></b> Indeed</span></div>
+
+    <div class="stage3d">
+      <div class="mock glass" data-hero3d aria-hidden="true">
+        <div class="glass"><h4>Coverage</h4><div class="m-ring" style="background:conic-gradient(var(--accent) 91%, var(--track) 0)"><b>91%</b></div><p style="font-size:12px;color:var(--muted);text-align:center">Software Engineering</p></div>
+        <div class="glass"><h4>Top matches</h4>
+          <div class="m-row"><span class="co sm" style="--co:#4D82FF">N</span><span>Backend Engineering Intern</span><span>75%</span></div>
+          <div class="m-row"><span class="co sm" style="--co:#12B76A">O</span><span>Data Analyst Intern</span><span>50%</span></div>
+          <div class="m-row"><span class="co sm" style="--co:#00B8D9">M</span><span>Full Stack Developer</span><span>50%</span></div>
+          <div class="m-row"><span class="co sm" style="--co:#F5B400">L</span><span>DevOps Trainee</span><span>50%</span></div></div>
+        <div class="glass"><h4>Skills</h4>
+          <p style="font-size:13px">Python</p><div class="m-bar"><i style="width:82%;background:var(--ok)"></i></div>
+          <p style="font-size:13px">React</p><div class="m-bar"><i style="width:60%;background:var(--warn)"></i></div>
+          <p style="font-size:13px">SQL</p><div class="m-bar"><i style="width:35%;background:var(--bad)"></i></div></div>
+      </div>
+      <div class="horizon" aria-hidden="true"><div class="moon"></div><div id="crew"></div></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi glass" data-tilt data-s3d><span><i class="dot" style="background:var(--accent)"></i>Jobs found</span><b data-stat="jobs"></b><small>across 3 job sites</small></div>
+      <div class="kpi glass" data-tilt data-s3d><span><i class="dot" style="background:var(--ok)"></i>Applications</span><b data-stat="applied"></b><small>sent and tracked</small></div>
+      <div class="kpi glass" data-tilt data-s3d><span><i class="dot" style="background:var(--warn)"></i>Strong matches</span><b data-stat="matches"></b><small>50%+ skill match</small></div>
+      <div class="kpi glass" data-tilt data-s3d><span><i class="dot" style="background:#C084FC"></i>Readiness</span><b data-stat="readiness" data-suffix="%"></b><small>skills fully ready</small></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="resume"><div class="wrap">
+    <div class="sec-head" data-s3d><div><span class="num">01 · RESUME SCORE</span><h2>Drop your resume.<br>Get your score.</h2></div><p>We read your resume, find your skills and score each one against your target role — then show which jobs you already match.</p></div>
+    <div id="resume-box" data-s3d></div>
+  </div></section>
+
+  <section class="sec" id="jobs" data-section="jobs"><div class="wrap">
+    <div class="sec-head" data-s3d><div><span class="num">02 · JOBS</span><h2>Every opportunity,<br>one place.</h2></div><p>Live listings from LinkedIn, Naukri and Indeed with pay, location, posting date and your skill match. Click any job for full details.</p></div>
+    <div id="jobs-box"></div>
+  </div></section>
+
+  <section class="sec" id="apps"><div class="wrap">
+    <div class="sec-head" data-s3d><div><span class="num">03 · APPLICATIONS</span><h2>Track every<br>application.</h2></div><p><b data-stat="applied"></b> applications in progress. Apply from any job and it lands here automatically.</p></div>
+    <div id="tracker-box" data-s3d="flip"></div>
+  </div></section>
+
+  <div class="wrap"><div class="final glass" data-s3d="zoom"><h2>Ready for liftoff?</h2><p>Create your free account and save your scores, jobs and applications.</p><a class="btn-primary" href="#">Join the crew →</a></div></div>
+  <footer><div class="wrap"><span>© 2026 Propel — Career Advancement</span><span>A prototype, not a hiring prediction.</span></div></footer>
+
+  <script type="module">
+    import { mountNotifications, mountResume, mountJobs, mountTracker, mountCrew, boot } from './app.js';
+    mountNotifications(document.getElementById('bell'));
+    mountResume(document.getElementById('resume-box'));
+    mountJobs(document.getElementById('jobs-box'));
+    mountTracker(document.getElementById('tracker-box'));
+    mountCrew(document.getElementById('crew'));
+    boot(1);
+  </script>
+</body>
+</html>

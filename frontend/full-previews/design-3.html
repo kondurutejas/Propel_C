@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design 3 · Lunar Daylight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components.css">
+<style>
+  :root {
+    --font: 'Manrope', system-ui, sans-serif;
+    --bg: #EEF0F6; --text: #14141a; --muted: #686b7a;
+    --glass: rgba(255,255,255,.55); --glass-2: rgba(255,255,255,.65); --glass-strong: rgba(255,255,255,.86);
+    --stroke: rgba(255,255,255,.85); --blur: 24px; --track: rgba(20,20,26,.08);
+    --accent: #14141a; --accent-ink: #fff; --ok: #0EA46A; --warn: #D98E04; --bad: #E5484D;
+    --r: 24px; --shadow: 0 10px 40px rgba(40,44,80,.08), inset 0 1px 0 rgba(255,255,255,.9); --shadow-hover: 0 26px 60px rgba(40,44,80,.16);
+    --ring-hole: #f7f8fb;
+  }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .bgfx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bgfx i { position: absolute; border-radius: 50%; filter: blur(70px); }
+  .bgfx i:nth-child(1) { width: 520px; height: 520px; left: -120px; top: -100px; background: #FFD5C2; }
+  .bgfx i:nth-child(2) { width: 560px; height: 560px; right: -160px; top: 10vh; background: #D7D3FF; }
+  .bgfx i:nth-child(3) { width: 520px; height: 520px; left: 25%; top: 80vh; background: #C8F1E1; }
+  .progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 300; background: var(--text); transform-origin: 0 50%; transform: scaleX(0); }
+
+  .nav { position: sticky; top: 12px; z-index: 100; margin: 12px auto 0; width: min(1200px, calc(100% - 24px)); display: flex; align-items: center; gap: 20px; padding: 8px 8px 8px 22px; border-radius: 99px; }
+  .logo { font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+  .links { display: flex; gap: 4px; margin-inline: auto; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .links a { padding: 8px 14px; border-radius: 99px; } .links a:hover { background: var(--glass-2); color: var(--text); }
+  .nav-r { display: flex; gap: 8px; align-items: center; } .nav-r .btn-primary { border-radius: 99px; height: 42px; }
+  .bell { background: rgba(255,255,255,.7); }
+  .bell-badge { border-color: #fff; }
+
+  .hero { padding: 70px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .chip { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  h1 { font-size: clamp(44px, 6.4vw, 86px); line-height: 1; letter-spacing: -.04em; font-weight: 800; margin: 20px 0 18px; }
+  h1 .serif { letter-spacing: -.01em; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 48ch; }
+  .cta { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .cta .btn-primary, .cta .btn-ghost { height: 52px; padding: 0 26px; border-radius: 99px; }
+  .trust { display: flex; gap: 18px; margin-top: 30px; font-size: 13px; color: var(--muted); flex-wrap: wrap; } .trust b { color: var(--text); }
+
+  /* floating 3D card stack */
+  .stack { position: relative; height: 520px; perspective: 1400px; }
+  .moon { position: absolute; width: 380px; aspect-ratio: 1; border-radius: 50%; right: 4%; top: 6%; background: radial-gradient(circle at 30% 30%, rgba(0,0,0,.06) 0 8%, transparent 8.5%), radial-gradient(circle at 66% 62%, rgba(0,0,0,.05) 0 12%, transparent 12.5%), radial-gradient(circle at 60% 25%, rgba(0,0,0,.05) 0 5%, transparent 5.5%), linear-gradient(140deg, #ffffff, #d9d9e2); box-shadow: 0 30px 90px rgba(80,80,140,.25), inset -20px -30px 60px rgba(0,0,0,.08); }
+  .fc { position: absolute; padding: 18px; border-radius: 22px; transform-style: preserve-3d; }
+  .fc-score { width: 270px; left: 0; top: 40px; }
+  .fc-job { width: 300px; right: 0; top: 230px; }
+  .fc-notif { width: 270px; left: 40px; top: 370px; display: flex; gap: 12px; align-items: center; }
+  .fc h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 12px; }
+  .mini-ring { width: 84px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--text) 91%, var(--track) 0); display: grid; place-items: center; position: relative; flex: none; }
+  .mini-ring::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: #f7f8fb; } .mini-ring b { position: relative; font-size: 18px; }
+  .fc-row { display: flex; gap: 14px; align-items: center; }
+  .fc-row p { font-size: 13px; color: var(--muted); } .fc-row b { display: block; font-size: 15px; }
+  .fc .facts, .fc .tags { margin-top: 10px; }
+  .fc .n-ic { background: #fff; }
+  .crew-holder { position: absolute; inset: 0; pointer-events: none; }
+  .stack .crew { position: absolute; right: 14%; top: -34px; pointer-events: auto; }
+
+  section.sec { padding: 110px 0 0; }
+  .sec-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+  .sec-head h2 { font-size: clamp(34px, 4.8vw, 60px); letter-spacing: -.035em; line-height: 1.02; font-weight: 800; }
+  .sec-head p { color: var(--muted); margin-top: 14px; font-size: 17px; }
+  .k { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--muted); display: block; margin-bottom: 14px; }
+
+  /* sticky stacking steps */
+  .steps { display: grid; gap: 0; }
+  .step { position: sticky; top: calc(100px + var(--i) * 22px); min-height: 280px; padding: 38px; border-radius: 30px; display: grid; grid-template-columns: 100px 1fr 1fr; gap: 30px; align-items: center; margin-bottom: 40px; }
+  .step .n { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 92px; line-height: 1; }
+  .step h3 { font-size: 30px; letter-spacing: -.02em; } .step p { color: var(--muted); }
+  .step .vis { justify-self: end; width: 100%; max-width: 340px; height: 170px; border-radius: 20px; background: var(--glass-2); border: 1px solid var(--stroke); display: grid; place-items: center; font-size: 56px; }
+
+  .bottom { position: relative; margin-top: 140px; padding: 90px 0 0; text-align: center; overflow: hidden; }
+  .bottom h2 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -.035em; }
+  .bottom p { color: var(--muted); margin: 12px 0 26px; }
+  .bottom .horizon { position: relative; height: 240px; margin-top: 50px; }
+  .bottom .big-moon { position: absolute; left: -20%; right: -20%; top: 110px; height: 700px; border-radius: 50%; background: radial-gradient(circle at 30% 6%, rgba(0,0,0,.06) 0 1.6%, transparent 1.8%), radial-gradient(circle at 66% 4%, rgba(0,0,0,.05) 0 1.2%, transparent 1.4%), linear-gradient(#ffffff, #d8d8e2 30%); box-shadow: 0 -30px 100px rgba(120,120,190,.25); }
+  .bottom .crew { position: absolute; left: 0; right: 0; top: 24px; }
+  footer { position: relative; margin-top: -60px; padding: 0 0 80px; color: var(--muted); font-size: 14px; } footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 980px) {
+    .links { display: none; } .nav-r { margin-left: auto; }
+    .hero .wrap { grid-template-columns: 1fr; } .stack { height: 470px; max-width: 520px; width: 100%; margin: 0 auto; }
+    .step { grid-template-columns: 1fr; gap: 14px; padding: 28px; } .step .vis { display: none; } .step .n { font-size: 64px; }
+  }
+  @media (max-width: 520px) { .nav-r .btn-primary { display: none; } .moon { width: 260px; } .fc-job { width: 260px; } .fc-score { width: 240px; } .fc-notif { left: 0; } }
+</style>
+</head>
+<body>
+  <div class="progress-bar" data-progress></div>
+  <div class="bgfx" aria-hidden="true"><i data-depth="0.12"></i><i data-depth="-0.08"></i><i data-depth="-0.2"></i></div>
+
+  <header class="nav glass">
+    <a class="logo" href="#">propel<span class="serif">.</span></a>
+    <nav class="links"><a href="#how">How it works</a><a href="#resume">Resume score</a><a href="#jobs">Jobs</a><a href="#apps">Applications</a></nav>
+    <div class="nav-r"><div id="bell"></div><a class="btn-primary sm" href="#">Sign in</a></div>
+  </header>
+
+  <section class="hero"><div class="wrap">
+    <div>
+      <span class="chip glass"><i></i>Evidence-led career readiness</span>
+      <h1>Your career, <span class="serif">in orbit.</span></h1>
+      <p class="lead">Upload your resume for an honest score, see every matching job from LinkedIn, Naukri and Indeed, and track each application in one calm place.</p>
+      <div class="cta"><a class="btn-primary" href="#resume">Score my resume →</a><a class="btn-ghost" href="#jobs">Browse <b data-stat="jobs" style="margin:0 4px"></b> jobs</a></div>
+      <div class="trust"><span><b data-stat="applied"></b> applications tracked</span><span><b>71</b> skills · <b>8</b> career paths</span></div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="moon" data-depth="0.06"></div>
+      <div class="crew-holder" data-depth="0.12"><div id="crew"></div></div>
+      <div class="fc fc-score glass" data-depth="-0.18"><h4>Resume score</h4><div class="fc-row"><div class="mini-ring"><b>91%</b></div><div><b>Coverage</b><p>6 skills found · Python ready</p></div></div></div>
+      <div class="fc fc-job glass" data-depth="-0.08"><div class="fc-row"><span class="co" style="--co:#4D82FF">N</span><div><b>Backend Engineering Intern</b><p>Northwind Labs · LinkedIn</p></div></div><ul class="facts"><li>Bengaluru · Hybrid</li><li>₹35,000 / month</li></ul><div class="tags"><span class="hit">Python</span><span class="hit">SQL</span><span>REST API</span><span class="hit">Git</span></div></div>
+      <div class="fc fc-notif glass" data-depth="-0.28"><span class="n-ic">💼</span><div><b style="font-size:14px">3 new matches today</b><p style="font-size:12px;color:var(--muted)">Northwind, Orbit Analytics, Beacon</p></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="how"><div class="wrap">
+    <div class="sec-head" data-s3d><span class="k">HOW IT WORKS</span><h2>Three steps <span class="serif">to liftoff.</span></h2></div>
+    <div class="steps">
+      <article class="step glass" style="--i:0"><span class="n">01</span><div><h3>Upload your resume</h3><p>We read the text, find your skills and keep nothing on our servers.</p></div><div class="vis">📄</div></article>
+      <article class="step glass" style="--i:1"><span class="n">02</span><div><h3>Get your readiness score</h3><p>Each skill is scored on source, freshness and consistency against your target role.</p></div><div class="vis">🎯</div></article>
+      <article class="step glass" style="--i:2"><span class="n">03</span><div><h3>Apply and track</h3><p>Match against live jobs and follow every application from saved to offer.</p></div><div class="vis">🚀</div></article>
+    </div>
+  </div></section>
+
+  <section class="sec" id="resume" style="padding-top:60px"><div class="wrap">
+    <div class="sec-head" data-s3d><span class="k">RESUME SCORE</span><h2>See how ready <span class="serif">you really are.</span></h2><p>Drop a PDF, DOCX or TXT. Try the sample if you just want to look around.</p></div>
+    <div id="resume-box" data-s3d="zoom"></div>
+  </div></section>
+
+  <section class="sec" id="jobs" data-section="jobs"><div class="wrap">
+    <div class="sec-head" data-s3d><span class="k">JOBS</span><h2>Every opportunity, <span class="serif">one view.</span></h2><p>Pay, location, posting date and your skill match for each listing. Click a card for full details.</p></div>
+    <div id="jobs-box"></div>
+  </div></section>
+
+  <section class="sec" id="apps"><div class="wrap">
+    <div class="sec-head" data-s3d><span class="k">APPLICATIONS</span><h2><b data-stat="applied"></b> applications, <span class="serif">zero spreadsheets.</span></h2></div>
+    <div id="tracker-box" data-s3d="flip"></div>
+  </div></section>
+
+  <section class="bottom"><div class="wrap" data-s3d><h2>Ready for <span class="serif">liftoff?</span></h2><p>Create your free account to save your score, jobs and applications.</p><a class="btn-primary" href="#" style="border-radius:99px;height:52px;padding:0 28px">Join the crew →</a></div>
+    <div class="horizon" aria-hidden="true"><div class="big-moon"></div><div id="crew2"></div></div>
+  </section>
+  <footer><div class="wrap"><span>© 2026 Propel — Career Advancement</span><span>A prototype, not a hiring prediction.</span></div></footer>
+
+  <script type="module">
+    import { mountNotifications, mountResume, mountJobs, mountTracker, mountCrew, boot } from './app.js';
+    mountNotifications(document.getElementById('bell'));
+    mountResume(document.getElementById('resume-box'));
+    mountJobs(document.getElementById('jobs-box'));
+    mountTracker(document.getElementById('tracker-box'));
+    mountCrew(document.getElementById('crew'));
+    mountCrew(document.getElementById('crew2'));
+    boot(3);
+  </script>
+</body>
+</html>

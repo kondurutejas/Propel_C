@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="same-origin">
+  <title>Your account | Propel</title>
+  <meta name="description" content="Your Propel profile, score history and account settings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./home.css" /><link rel="stylesheet" href="./account.css" />
+</head>
+<body class="account-page">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a href="/" class="brand">PROPEL</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/#launch" class="nav-link">How it works</a>
+      <a href="/#tracker" class="nav-link">Tracker</a>
+      <a href="/#jobs" class="nav-link">Jobs</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a id="btn-login" class="btn btn-outline btn-sm" href="/?auth=signin">Sign in</a>
+      <div id="account-slot" class="account-slot" hidden></div>
+    </div>
+  </header>
+
+  <main id="content" class="account-main wrap">
+    <!-- Signed out -->
+    <section id="signed-out" class="panel signed-out" hidden>
+      <h1>Sign in to see your profile</h1>
+      <p class="section-desc">Your profile shows your present and previous scores, and Settings lets you manage your account.</p>
+      <div class="row"><a class="btn btn-primary" href="/?auth=signin">Sign in</a><a class="btn btn-quiet" href="/?auth=signup">Create a free account</a></div>
+    </section>
+
+    <!-- Signed in -->
+    <div id="signed-in" hidden>
+      <div class="account-head">
+        <span class="avatar avatar-xl" id="me-avatar" aria-hidden="true"></span>
+        <div>
+          <h1 id="me-name"><span class="skel skel-line w60"></span></h1>
+          <p class="twin-help" id="me-meta"><span class="skel skel-line w80"></span></p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Account sections">
+        <button role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true">Profile</button>
+        <button role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">Settings</button>
+      </div>
+      <p id="account-status" class="twin-message" role="status" aria-live="polite"></p>
+
+      <!-- PROFILE -->
+      <section id="panel-profile" role="tabpanel" aria-labelledby="tab-profile">
+        <h2 class="sr-only">Profile</h2>
+        <div class="score-tiles" id="score-tiles">
+          <div class="panel tile"><span class="skel skel-line w40"></span><span class="skel skel-line w60"></span><span class="skel skel-line w80"></span></div>
+          <div class="panel tile"><span class="skel skel-line w40"></span><span class="skel skel-line w60"></span><span class="skel skel-line w80"></span></div>
+        </div>
+
+        <div class="panel">
+          <div class="chart-head">
+            <h3>Match score over time</h3>
+            <p class="twin-help">How much of your target's skill list your evidence covers. Each point is a time your score changed.</p>
+          </div>
+          <div class="chart" id="trend-chart"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Score history</h3>
+          <div class="table-wrap">
+            <table class="history">
+              <thead><tr><th scope="col">Date</th><th scope="col">Target</th><th scope="col">Match</th><th scope="col">Readiness</th><th scope="col">Skills ready</th></tr></thead>
+              <tbody id="history-rows"></tbody>
+            </table>
+          </div>
+          <p class="twin-help">Propel records a new row only when your scores or target change. The last 30 changes are shown.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <h2 class="sr-only">Settings</h2>
+        <form class="panel settings-block" id="details-form">
+          <h3>Account details</h3>
+          <label for="set-email">Email</label>
+          <input id="set-email" type="email" autocomplete="email" required>
+          <div id="email-password-row" hidden>
+            <label for="set-email-password">Current password</label>
+            <input id="set-email-password" type="password" autocomplete="current-password" aria-describedby="email-password-hint">
+            <p class="twin-help" id="email-password-hint">Needed to change your email, because you sign in with it.</p>
+          </div>
+          <label for="set-goal">Career goal</label>
+          <select id="set-goal"></select>
+          <p class="twin-help">Your career goal is the job type Propel suggests first. You can still choose any target in the tracker.</p>
+          <button class="btn btn-primary">Save details</button>
+        </form>
+
+        <form class="panel settings-block" id="password-form">
+          <h3>Change password</h3>
+          <label for="pw-current">Current password</label>
+          <input id="pw-current" type="password" autocomplete="current-password" required>
+          <label for="pw-new">New password</label>
+          <input id="pw-new" type="password" autocomplete="new-password" minlength="8" required aria-describedby="pw-hint">
+          <p class="twin-help" id="pw-hint">At least 8 characters, not too common, and not similar to your email.</p>
+          <label for="pw-confirm">Confirm new password</label>
+          <input id="pw-confirm" type="password" autocomplete="new-password" minlength="8" required>
+          <p class="twin-help">Changing your password signs you out on every other device.</p>
+          <button class="btn btn-primary">Change password</button>
+        </form>
+
+        <div class="panel settings-block">
+          <h3>Your data</h3>
+          <p class="twin-help">Download everything Propel uses to calculate your scores: targets, evidence, results and plan, as a JSON file.</p>
+          <button type="button" class="btn btn-quiet" id="export-data">Download my data</button>
+        </div>
+
+        <div class="panel settings-block">
+          <h3>Sessions</h3>
+          <p class="twin-help">Signs you out here and on every other browser or device where you are signed in.</p>
+          <button type="button" class="btn btn-quiet" id="sign-out-all">Sign out everywhere</button>
+        </div>
+
+        <form class="panel settings-block danger" id="delete-form">
+          <h3>Delete account</h3>
+          <p class="twin-help">This permanently deletes your account, evidence, scores, score history, checks and notifications. It cannot be undone.
+            Messages you sent through the contact form are kept separately; ask us if you want those removed too.</p>
+          <label for="del-password">Enter your password to confirm</label>
+          <input id="del-password" type="password" autocomplete="current-password" required>
+          <label class="check"><input type="checkbox" id="del-confirm" required> I understand this cannot be undone</label>
+          <button class="btn btn-danger">Delete my account</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><p class="brand">PROPEL</p><p class="twin-help">Scores are estimates from the evidence you give us.</p></div>
+      <nav class="footer-links" aria-label="Footer">
+        <div><h4>Product</h4><a href="/#launch">Quick check</a><a href="/#tracker">Tracker</a><a href="/#jobs">Jobs</a></div>
+        <div><h4>Legal</h4><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div>
+      </nav>
+    </div>
+    <p class="wrap footer-bottom">&copy; 2026 Propel</p>
+  </footer>
+  <div id="toast-container" aria-live="polite"></div>
+  <script type="module" src="./js/account-page.js"></script>
+</body>
+</html>

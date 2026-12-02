@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option 1 · Deep Orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Matches the current Propel site: deep navy, blue glow, glass. */
+  :root {
+    --font-heading: 'Outfit', sans-serif; --font-body: 'Space Grotesk', sans-serif;
+    --panel-bg: #0b0b1d; --text: #f0f0ff; --muted: #9a9ac0; --label: #c8c8e4; --placeholder: #5e5e82;
+    --field-bg: rgba(255,255,255,.04); --field-border: rgba(255,255,255,.1); --field-border-hover: rgba(255,255,255,.2);
+    --accent: #5BA3E6; --ring: rgba(74,144,217,.25); --radius: 12px;
+    --tabs-bg: rgba(255,255,255,.03); --tab-active-bg: rgba(255,255,255,.1); --tab-active-text: #fff;
+    --btn-bg: linear-gradient(135deg, #4A90D9, #5BA3E6 50%, #7EC8E3); --btn-text: #06101f;
+    --social-bg: rgba(255,255,255,.03); --social-hover: rgba(255,255,255,.08);
+  }
+  .panel { border-left: 1px solid rgba(255,255,255,.06); background: radial-gradient(ellipse at 100% 0%, rgba(74,144,217,.1), transparent 55%), var(--panel-bg); }
+  .btn-continue { box-shadow: 0 8px 28px rgba(74,144,217,.35); }
+
+  .scene { background: radial-gradient(ellipse at 30% 40%, #18184a 0%, #0a0a1f 60%, #060612 100%); }
+  .stars, .stars::after {
+    position: absolute; inset: 0; content: '';
+    background-image:
+      radial-gradient(1.4px 1.4px at 20px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 90px 120px, #cfe3ff, transparent),
+      radial-gradient(1.2px 1.2px at 160px 60px, #fff, transparent),
+      radial-gradient(1px 1px at 220px 190px, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 60px 220px, #bcd6ff, transparent);
+    background-size: 260px 260px; opacity: .7; animation: twinkle 5s ease-in-out infinite;
+  }
+  .stars::after { background-size: 380px 380px; background-position: 120px 80px; animation-delay: 2.5s; opacity: .5; }
+  @keyframes twinkle { 50% { opacity: .25; } }
+  .planet {
+    position: absolute; width: 46vmin; aspect-ratio: 1; right: -12vmin; bottom: -14vmin; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #7EC8E3, #4A90D9 40%, #1c2f6b 75%);
+    box-shadow: 0 0 120px rgba(74,144,217,.45), inset -30px -30px 60px rgba(0,0,0,.45);
+  }
+  .planet::after { content: ''; position: absolute; inset: 38% -30%; border-radius: 50%; border: 6px solid rgba(126,200,227,.35); transform: rotate(-18deg); }
+  .brand { position: absolute; top: 28px; left: 32px; z-index: 2; display: flex; gap: 10px; align-items: center; font: 800 18px 'Outfit'; letter-spacing: .14em; }
+  .brand i { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg,#4A90D9,#7EC8E3); display: grid; place-items: center; font-style: normal; font-size: 15px; }
+  .tagline { position: absolute; left: 32px; bottom: 32px; z-index: 2; max-width: 360px; }
+  .tagline h2 { font: 700 clamp(22px, 2.4vw, 30px)/1.2 'Outfit'; }
+  .tagline p { color: #9a9ac0; margin-top: 6px; font-size: 14px; }
+
+  .astro { width: clamp(96px, 11vw, 168px); }
+  .astro-1 { left: 10%; top: 18%; }
+  .astro-2 { left: 46%; top: 10%; width: clamp(80px, 9vw, 140px); }
+  .astro-3 { left: 20%; top: 50%; width: clamp(84px, 10vw, 150px); }
+  .astro-4 { left: 56%; top: 42%; }
+  .astro-float { animation: float 6s ease-in-out infinite; }
+  .astro-1 .astro-float { --r: -8deg; }
+  .astro-2 .astro-float { --r: 10deg; animation-duration: 7s; animation-delay: -2s; }
+  .astro-3 .astro-float { --r: 6deg; animation-duration: 5.5s; animation-delay: -1s; }
+  .astro-4 .astro-float { --r: -12deg; animation-duration: 6.5s; animation-delay: -3s; }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-16px) rotate(calc(var(--r) * -.5)); } }
+  @media (max-width: 860px) {
+    .tagline { display: none; }
+    .astro-1 { left: 6%; top: 26%; } .astro-2 { left: 32%; top: 34%; } .astro-3 { left: 54%; top: 40%; } .astro-4 { left: 74%; top: 18%; }
+  }
+</style>
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="scene" aria-hidden="true">
+      <div class="stars"></div><div class="planet"></div>
+      <div class="brand"><i>🚀</i>PROPEL</div>
+      <div class="crew" id="crew"></div>
+      <div class="tagline"><h2>Your career, in orbit.</h2><p>Track readiness, find roles, and launch with the crew.</p></div>
+    </section>
+    <section class="panel"><div class="auth" id="auth"></div></section>
+  </main>
+  <script type="module">
+    import { initCrew, initAuth, mountSwitcher } from './crew.js';
+    const white = { suit: '#EEF2FF', pack: '#C7D0EA', panel: '#D5DDF3', trim: '#8C97B8', visor: '#141C3D' };
+    const crew = initCrew(document.getElementById('crew'), [
+      { ...white, accent: '#4A90D9' }, { ...white, accent: '#FF6B6B' },
+      { ...white, accent: '#4ECDC4' }, { ...white, accent: '#FFD93D' },
+    ]);
+    initAuth(document.getElementById('auth'), crew);
+    mountSwitcher(1);
+  </script>
+</body>
+</html>
