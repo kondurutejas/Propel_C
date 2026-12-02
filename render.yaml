@@ -1,0 +1,31 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# In Render choose New > Blueprint and pick this repository. Render asks for the values marked sync: false.
+services:
+  - type: web
+    name: propel
+    runtime: python
+    plan: free            # Free: sleeps after 15 idle minutes and resets saved data on every restart.
+    region: singapore
+    buildCommand: ./build.sh
+    # The free plan has no pre-deploy step or disk, so the database is prepared on each start.
+    startCommand: python backend/manage.py migrate --no-input && python -m gunicorn --chdir backend propel_career.wsgi --workers 2 --timeout 60
+    healthCheckPath: /
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_BEHIND_PROXY      # Render's load balancer handles HTTPS in front of Django
+        value: "1"
+      - key: DJANGO_NUM_PROXIES
+        value: "1"
+      - key: DJANGO_SSL_REDIRECT      # Render already redirects HTTP to HTTPS
+        value: "0"
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADZUNA_COUNTRY
+        value: in
+      - key: ADZUNA_APP_ID            # from https://developer.adzuna.com (leave empty to show samples only)
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
